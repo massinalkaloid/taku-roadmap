@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手取り35万の資産形成ロードマップ</title>
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #0a0a0a;
+  color: #e0e0e0;
+  font-family: -apple-system, 'Helvetica Neue', sans-serif;
+  line-height: 1.8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---- Header ---- */
+.header {
+  text-align: center;
+  padding: 60px 20px 48px;
+  position: relative;
+}
+
+.header::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #4CAF50;
+  margin: 32px auto 0;
+  border-radius: 2px;
+}
+
+.header-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: #4CAF50;
+  border: 1px solid rgba(76, 175, 80, 0.4);
+  border-radius: 4px;
+  padding: 4px 14px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.header .sub {
+  font-size: 0.95rem;
+  color: #999;
+  font-weight: 400;
+}
+
+/* ---- Step Card ---- */
+.step-card {
+  background: #141414;
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 32px 24px;
+  margin-bottom: 24px;
+  position: relative;
+  transition: border-color 0.3s;
+}
+
+.step-card:hover {
+  border-color: #333;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: #4CAF50;
+  color: #0a0a0a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.step-card h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.step-card p {
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+  color: #ccc;
+}
+
+.step-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- Breakdown Table ---- */
+.breakdown {
+  width: 100%;
+  margin: 16px 0;
+  border-collapse: collapse;
+}
+
+.breakdown th,
+.breakdown td {
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #222;
+}
+
+.breakdown th {
+  color: #888;
+  font-weight: 400;
+  width: 55%;
+}
+
+.breakdown td {
+  color: #e0e0e0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.breakdown tr:last-child th,
+.breakdown tr:last-child td {
+  border-bottom: none;
+  font-weight: 700;
+  color: #4CAF50;
+}
+
+/* ---- Savings List ---- */
+.savings-list {
+  list-style: none;
+  margin: 16px 0;
+  padding: 0;
+}
+
+.savings-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #1e1e1e;
+  font-size: 0.9rem;
+}
+
+.savings-list li:last-child {
+  border-bottom: none;
+}
+
+.savings-list .item-name {
+  color: #ccc;
+}
+
+.savings-list .item-value {
+  color: #4CAF50;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Highlight Box ---- */
+.highlight-box {
+  background: rgba(76, 175, 80, 0.08);
+  border-left: 3px solid #4CAF50;
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  margin: 16px 0;
+  font-size: 0.9rem;
+  color: #ccc;
+  line-height: 1.7;
+}
+
+/* ---- Big Number ---- */
+.big-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #4CAF50;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.big-number-label {
+  font-size: 0.85rem;
+  color: #888;
+  margin-top: 4px;
+}
+
+/* ---- Simulation Grid ---- */
+.sim-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.sim-box {
+  background: #1a1a1a;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.sim-box .big-number {
+  font-size: 2rem;
+}
+
+.sim-box .sim-label {
+  font-size: 0.8rem;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+.sim-box .sim-condition {
+  font-size: 0.75rem;
+  color: #666;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+/* ---- Connector ---- */
+.connector {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0;
+}
+
+.connector-line {
+  width: 2px;
+  height: 24px;
+  background: linear-gradient(to bottom, #4CAF50, transparent);
+}
+
+/* ---- Voice / Quote ---- */
+.voice {
+  font-style: normal;
+  color: #aaa;
+  padding: 12px 0;
+  font-size: 0.9rem;
+  position: relative;
+  padding-left: 16px;
+}
+
+.voice::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 4px;
+  height: calc(100% - 24px);
+  background: #333;
+  border-radius: 2px;
+}
+
+/* ---- Icon (CSS-based) ---- */
+.icon-shield::before,
+.icon-chart::before,
+.icon-cut::before,
+.icon-wallet::before,
+.icon-stack::before,
+.icon-rocket::before,
+.icon-target::before {
+  display: inline-block;
+  margin-right: 8px;
+  font-weight: 700;
+}
+
+/* ---- Footer ---- */
+.footer {
+  text-align: center;
+  padding: 48px 20px 60px;
+  border-top: 1px solid #1a1a1a;
+  margin-top: 24px;
+}
+
+.footer p {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 14px;
+  line-height: 1.7;
+}
+
+.footer .threads-link {
+  display: inline-block;
+  color: #4CAF50;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 1px solid rgba(76, 175, 80, 0.3);
+  border-radius: 8px;
+  padding: 12px 28px;
+  margin: 16px 0 24px;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.footer .threads-link:hover {
+  background: rgba(76, 175, 80, 0.1);
+  border-color: #4CAF50;
+}
+
+.footer .disclaimer {
+  font-size: 0.75rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* ---- Progress Bar (visual) ---- */
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: #1a1a1a;
+  border-radius: 2px;
+  margin: 24px 0 8px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50, #66BB6A);
+  border-radius: 2px;
+  transition: width 0.6s ease;
+}
+
+.progress-label {
+  font-size: 0.75rem;
+  color: #555;
+  text-align: right;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 480px) {
+  .header h1 {
+    font-size: 1.5rem;
+  }
+
+  .step-card {
+    padding: 24px 20px;
+  }
+
+  .sim-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .big-number {
+    font-size: 2rem;
+  }
+
+  .sim-box .big-number {
+    font-size: 1.75rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <span class="header-label">LINE友だち追加特典</span>
+  <h1>手取り35万の<br>資産形成ロードマップ</h1>
+  <p class="sub">投資ゼロから5,000万円を目指す7ステップ</p>
+</header>
+
+<div class="container">
+
+  <!-- STEP 1 -->
+  <div class="step-card">
+    <div class="step-number">1</div>
+    <h2>現状把握 ── 収支の可視化</h2>
+    <p>最初にやることは、自分のお金の流れを「数字」で把握すること。なんとなく貯金している状態から抜け出す第一歩になる。</p>
+    <p>手取り35万円の場合、だいたいこんな内訳になるらしい。</p>
+
+    <table class="breakdown">
+      <tr><th>家賃</th><td>80,000円</td></tr>
+      <tr><th>食費</th><td>40,000円</td></tr>
+      <tr><th>光熱費</th><td>15,000円</td></tr>
+      <tr><th>通信費</th><td>10,000円</td></tr>
+      <tr><th>保険</th><td>15,000円</td></tr>
+      <tr><th>交際費</th><td>20,000円</td></tr>
+      <tr><th>日用品</th><td>10,000円</td></tr>
+      <tr><th>自由費</th><td>30,000円</td></tr>
+      <tr><th>貯金</th><td>50,000円</td></tr>
+      <tr><th>残り</th><td>80,000円</td></tr>
+    </table>
+
+    <div class="highlight-box">
+      まず自分の数字を書き出すことから始める。紙でもスマホのメモでもいい。「だいたい」を「正確に」に変えるだけで、お金の使い方が変わった。
+    </div>
+  </div>
+
+  <div class="connector"><div class="connector-line"></div></div>
+
+  <!-- STEP 2 -->
+  <div class="step-card">
+    <div class="step-number">2</div>
+    <h2>生活防衛資金を確保する</h2>
+
+    <div style="text-align: center; padding: 20px 0;">
+      <div class="big-number">120<span style="font-size: 1rem; color: #888; font-weight: 400;">万円</span></div>
+      <div class="big-number-label">生活費6ヶ月分が目安</div>
+    </div>
+
+    <p>これがないと、相場が暴落したときにパニックで売ってしまう。いわゆる「狼狽売り」というやつだった。</p>
+    <p>生活防衛資金は普通預金に入れておくだけでいい。増やす目的じゃなくて、守るためのお金。</p>
+
+    <div class="highlight-box">
+      120万円が貯まるまで投資しないわけじゃない。並行して次のステップも進めてOK。ただ、この金額を「聖域」として確保しておくのが大事だった。
+    </div>
+  </div>
+
+  <div class="connector"><div class="connector-line"></div></div>
+
+  <!-- STEP 3 -->
+  <div class="step-card">
+    <div class="step-number">3</div>
+    <h2>固定費を削る ── 月2〜3万浮かせる</h2>
+    <p>収入を増やすのは時間がかかる。でも支出を減らすのは今日からできる。まずは固定費から見直す。</p>
+
+    <ul class="savings-list">
+      <li>
+        <span class="item-name">格安SIMに乗り換え</span>
+        <span class="item-value">-5,000円/月</span>
+      </li>
+      <li>
+        <span class="item-name">保険の見直し</span>
+        <span class="item-value">-10,000円/月</span>
+      </li>
+      <li>
+        <span class="item-name">サブスク整理</span>
+        <span class="item-value">-3,000円/月</span>
+      </li>
+      <li>
+        <span class="item-name">電力会社の変更</span>
+        <span class="item-value">-3,000円/月</span>
+      </li>
+    </ul>
+
+    <div style="text-align: center; padding: 16px 0;">
+      <div class="big-number" style="font-size: 2rem;">25<span style="font-size: 1rem; color: #888; font-weight: 400;">万円以上/年</span></div>
+      <div class="big-number-label">年間で浮く金額</div>
+    </div>
+
+    <div class="highlight-box">
+      年間25万円以上浮く。これが投資の種銭になる。生活の質はほとんど変わらないのに、資産形成のスピードが全然違ってくる。
+    </div>
+  </div>
+
+  <div class="connector"><div class="connector-line"></div></div>
+
+  <!-- STEP 4 -->
+  <div class="step-card">
+    <div class="step-number">4</div>
+    <h2>証券口座を開設する</h2>
+    <p>投資を始めるには証券口座が必要になる。おすすめはこの2つ。</p>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0;">
+      <div style="background: #1a1a1a; border-radius: 10px; padding: 20px; text-align: center;">
+        <div style="font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 6px;">SBI証券</div>
+        <div style="font-size: 0.8rem; color: #888;">手数料最安クラス</div>
+      </div>
+      <div style="background: #1a1a1a; border-radius: 10px; padding: 20px; text-align: center;">
+        <div style="font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 6px;">楽天証券</div>
+        <div style="font-size: 0.8rem; color: #888;">楽天ポイント連携</div>
+      </div>
+    </div>
+
+    <p>正直、どっちを選んでも大差ない。大事なのは「選んで口座を開く」というアクションのほう。</p>
+
+    <div class="highlight-box">
+      開設時にNISA口座も同時に申し込む。これを忘れると後から手続きが面倒になる。口座開設は無料、10分で完了する。
+    </div>
+  </div>
+
+  <div class="connector"><div class="connector-line"></div></div>
+
+  <!-- STEP 5 -->
+  <div class="step-card">
+    <div class="step-number">5</div>
+    <h2>毎月の積立を設定する</h2>
+
+    <div style="text-align: center; padding: 20px 0;">
+      <div class="big-number">8<span style="font-size: 1.25rem; color: #888; font-weight: 400;">万円/月</span></div>
+      <div class="big-number-label">NISAつみたて投資枠に設定</div>
+    </div>
+
+    <p>銘柄はシンプルに1本でいい。</p>
+
+    <div style="background: #1a1a1a; border-radius: 10px; padding: 20px; margin: 16px 0;">
+      <div style="font-size: 0.8rem; color: #888; margin-bottom: 8px;">購入銘柄</div>
+      <div style="font-size: 1.05rem; font-weight: 600; color: #fff; margin-bottom: 4px;">eMAXIS Slim 全世界株式（オール・カントリー）</div>
+      <div style="font-size: 0.85rem; color: #888;">通称「オルカン」 / S&amp;P500でもOK</div>
+    </div>
+
+    <div class="highlight-box">
+      設定したら基本放置。月1回だけ確認すれば十分だった。毎日チャートを見ても不安が増えるだけで、長期投資には逆効果らしい。
+    </div>
+  </div>
+
+  <div class="connector"><div class="connector-line"></div></div>
+
+  <!-- STEP 6 -->
+  <div class="step-card">
+    <div class="step-number">6</div>
+    <h2>増額チャレンジ</h2>
+    <p>月8万の積立に慣れてきたら、投資額を増やすフェーズに入る。</p>
+
+    <div style="background: #1a1a1a; border-radius: 10px; padding: 20px; margin: 16px 0;">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #252525;">
+        <span style="color: #ccc; font-size: 0.9rem;">毎月の積立</span>
+        <span style="color: #fff; font-weight: 600;">8万円</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #252525;">
+        <span style="color: #ccc; font-size: 0.9rem;">ボーナス50%</span>
+        <span style="color: #fff; font-weight: 600;">40万円/年</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0;">
+        <span style="color: #4CAF50; font-weight: 600; font-size: 0.9rem;">年間投資額</span>
+        <span style="color: #4CAF50; font-weight: 700; font-size: 1.1rem;">136万円</span>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      副業で収入が増えたら、その分も投資に回す。生活水準を上げずに投資額を上げるのが、資産形成のコツだった。
+    </div>
+  </div>
+
+  <div class="connector"><div class="connector-line"></div></div>
+
+  <!-- STEP 7 -->
+  <div class="step-card">
+    <div class="step-number">7</div>
+    <h2>30年後のシミュレーション</h2>
+    <p>ここまでのステップを継続した場合、30年後にどうなるか。年利5%で計算してみた。</p>
+
+    <div class="sim-grid">
+      <div class="sim-box">
+        <div class="sim-label">月8万のみ</div>
+        <div class="big-number">6,658<span style="font-size: 0.75rem; color: #888; font-weight: 400;">万円</span></div>
+        <div class="sim-condition">月8万 / 年利5% / 30年</div>
+      </div>
+      <div class="sim-box">
+        <div class="sim-label">月8万 + ボーナス</div>
+        <div class="big-number">9,300<span style="font-size: 0.75rem; color: #888; font-weight: 400;">万円</span></div>
+        <div class="sim-condition">月8万 + 賞与40万/年 / 年利5% / 30年</div>
+      </div>
+    </div>
+
+    <!-- Progress visual -->
+    <div style="margin: 24px 0 8px;">
+      <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #888; margin-bottom: 6px;">
+        <span>0円</span>
+        <span style="color: #4CAF50; font-weight: 600;">5,000万円</span>
+        <span>9,300万円</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-bar-fill" style="width: 54%;"></div>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      5,000万円は「ゴール」じゃなくて「通過点」になる可能性がある。複利の力で、後半になるほど資産の増え方が加速していく。大事なのは「始めること」と「続けること」だった。
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div class="step-card" style="border-color: rgba(76, 175, 80, 0.3); background: linear-gradient(180deg, #141414 0%, rgba(76, 175, 80, 0.04) 100%);">
+    <h2 style="text-align: center; margin-bottom: 20px;">まとめ</h2>
+    <div style="display: grid; gap: 12px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="step-number" style="min-width: 36px; margin-bottom: 0; font-size: 0.75rem;">1</div>
+        <span style="font-size: 0.9rem; color: #ccc;">収支を可視化する</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="step-number" style="min-width: 36px; margin-bottom: 0; font-size: 0.75rem;">2</div>
+        <span style="font-size: 0.9rem; color: #ccc;">生活防衛資金120万円を確保</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="step-number" style="min-width: 36px; margin-bottom: 0; font-size: 0.75rem;">3</div>
+        <span style="font-size: 0.9rem; color: #ccc;">固定費を月2〜3万削る</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="step-number" style="min-width: 36px; margin-bottom: 0; font-size: 0.75rem;">4</div>
+        <span style="font-size: 0.9rem; color: #ccc;">証券口座 + NISA口座を開設</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="step-number" style="min-width: 36px; margin-bottom: 0; font-size: 0.75rem;">5</div>
+        <span style="font-size: 0.9rem; color: #ccc;">月8万をオルカンに積立</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="step-number" style="min-width: 36px; margin-bottom: 0; font-size: 0.75rem;">6</div>
+        <span style="font-size: 0.9rem; color: #ccc;">ボーナス + 副業で増額</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="step-number" style="min-width: 36px; margin-bottom: 0; font-size: 0.75rem;">7</div>
+        <span style="font-size: 0.9rem; color: #ccc;">30年で5,000万は通過点に</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>このロードマップは「たく資産形成」が<br>実際に調べて実践していく過程をまとめたものです。<br>投資は自己責任で。</p>
+  <a href="https://www.threads.net/@taku_shisan" class="threads-link" target="_blank" rel="noopener">Threadsで毎日更新中 @taku_shisan</a>
+  <p class="disclaimer">※投資助言ではありません。記載の利回りは過去データに基づく想定であり将来を保証するものではありません。</p>
+</footer>
+
+</body>
+</html>
